@@ -9,7 +9,8 @@ import 'package:travel_alarm/models/alarm_model.dart';
 import 'package:travel_alarm/services/background_tracker.dart';
 import 'package:travel_alarm/services/geo_search_service.dart';
 import 'package:travel_alarm/services/location_service.dart';
-
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
 class AlarmProvider extends ChangeNotifier {
   AlarmModel? _activeAlarm;
   double? _currentDistanceKm;
@@ -36,6 +37,7 @@ class AlarmProvider extends ChangeNotifier {
   }
 
   void _listenToBackgroundService() {
+    if (kIsWeb || (!Platform.isAndroid && !Platform.isIOS)) return;
     final service = FlutterBackgroundService();
 
     // Receive live distance updates from background isolate
