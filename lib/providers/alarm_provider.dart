@@ -178,6 +178,10 @@ class AlarmProvider extends ChangeNotifier {
     if (!locationOk) return false;
 
     await LocationService.requestAlwaysPermission();
+        // Ask OS to exempt background tracking from battery throttling (Vivo/Xiaomi/etc.)
+    if (await Permission.ignoreBatteryOptimizations.isDenied) {
+      await Permission.ignoreBatteryOptimizations.request();
+    }
     return true;
   }
 }
