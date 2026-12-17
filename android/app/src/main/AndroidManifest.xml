@@ -9,8 +9,8 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <application
-        android:label="travel_alarm"
+        <application
+        android:label="Travel Alarm"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <service
