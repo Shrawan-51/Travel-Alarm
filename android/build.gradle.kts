@@ -14,6 +14,14 @@ rootProject.layout.buildDirectory.value(newBuildDir)
 subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
+
+    // Force all plugin subprojects (e.g. flutter_ringtone_player) to compile against SDK 36
+    project.afterEvaluate {
+        val android = project.extensions.findByName("android")
+        if (android != null) {
+            (android as? com.android.build.gradle.BaseExtension)?.compileSdkVersion(37)
+        }
+    }
 }
 subprojects {
     project.evaluationDependsOn(":app")

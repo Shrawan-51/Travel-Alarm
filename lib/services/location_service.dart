@@ -34,16 +34,16 @@ class LocationService {
 
   /// Get the current device position using GPS.
   /// Works offline — uses the device's built-in GPS hardware.
-  static Future<Position?> getCurrentPosition() async {
+    static Future<Position?> getCurrentPosition() async {
     try {
       return await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 15),
+          timeLimit: Duration(seconds: 10),
         ),
       );
-    } catch (e) {
-      return null;
+    } catch (_) {
+      return await Geolocator.getLastKnownPosition();
     }
   }
 
