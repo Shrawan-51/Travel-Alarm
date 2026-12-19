@@ -84,14 +84,12 @@ class _HomeScreenState extends State<HomeScreen>
     if (_selectedDestination == null) return;
     final provider = context.read<AlarmProvider>();
 
-    if (!_permissionsGranted) {
-      final granted = await provider.requestAllPermissions();
-      if (!granted) {
-        _showSnack('Location permission is required to use Travel Alarm.');
-        return;
-      }
-      setState(() => _permissionsGranted = true);
+    final granted = await provider.requestAllPermissions();
+    if (!granted) {
+      _showSnack('Location permission is required to use Travel Alarm.');
+      return;
     }
+    setState(() => _permissionsGranted = true);
 
     await provider.startTracking(
       AlarmModel(
